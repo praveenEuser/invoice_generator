@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>PDF Download</title>
+</head>
+
+<body>
+  <h2>Sales PDF Download</h2>
+  <button onclick="downloadPDF()">Generate PDF</button>
+
+  <script>
+    async function downloadPDF() {
+
+      const response = await fetch(
+        '/odata/v4/DemoService/generatePDF',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ invoiceID: 1123 })
+        }
+      );
+
+      if (!response.ok) {
+        alert('PDF generation failed');
+        return;
+      }
+
+      // Read JSON (Base64)
+      const data = await response.json();
+
+      // Base64 → Blob
+      const binary = atob(data.value);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Invoice.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+  </script>
+</body>
+</html>

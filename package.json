@@ -1,0 +1,21 @@
+{
+  "name": "my-pdf-app",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@pdfme/common": "^5.5.7",
+    "@pdfme/generator": "^5.5.7",
+    "@pdfme/schemas": "^5.5.7",
+    "@sap/cds": "^9",
+    "canvas": "^3.2.0",
+    "echarts": "^6.0.0",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true
+}
